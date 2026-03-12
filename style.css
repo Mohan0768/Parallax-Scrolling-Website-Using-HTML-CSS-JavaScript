@@ -6,6 +6,9 @@
     --aqua-green: #359381;
     --shadow: rgba(0,0,0,0.2);
     --dark-green: #003329;
+    --light-gray: #ecf0f1;
+    --accent-blue: #2c3e50;
+    --accent-orange: #e67e22;
 }
 
 /*imp! FONT IMPORT AND CSS RESET */
@@ -23,14 +26,13 @@
 
 body {
     background: var(--main-bg);
-    min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
 /*imp! HEADER CSS */
 
 header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
@@ -38,7 +40,9 @@ header {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    z-index: 100;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px var(--shadow);
 }
 
 .logo {
@@ -46,31 +50,101 @@ header {
     color: var(--aqua-green);
     pointer-events: none;
     margin-right: 270px;
+    font-weight: 700;
+}
+
+.navigation {
+    display: flex;
+    gap: 10px;
 }
 
 .navigation a {
     text-decoration: none;
     color: var(--aqua-green);
-    padding: 6px 15px;
+    padding: 8px 16px;
     border-radius: 20px;
-    margin: 0 10px;
+    margin: 0 5px;
     font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
 }
 
-.navigation a:hover,
-.navigation a:active {
+.navigation a:hover {
     background: var(--aqua-green);
     color: var(--pure-white);
+    transform: translateY(-2px);
+}
+
+/*imp! HORIZONTAL SCROLL CONTAINER */
+
+.scroll-container {
+    display: flex;
+    width: 500%;
+    height: 100vh;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background: var(--aqua-green);
+    border-radius: 10px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-green);
+}
+
+/*imp! SLIDE COMMON STYLES */
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.slide-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 50px;
+    text-align: center;
+    animation: slideInFade 0.8s ease-out;
+}
+
+@keyframes slideInFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 /*imp! PARALLAX SECTION CSS */
 
 .parallax {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     overflow: hidden;
 }
 
@@ -79,6 +153,7 @@ header {
     font-size: 5em;
     color: var(--pure-white);
     text-shadow: 2px 2px 4px var(--shadow);
+    z-index: 10;
 }
 
 .parallax img {
@@ -86,25 +161,258 @@ header {
     top: 0;
     left: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     pointer-events: none;
 }
 
-/*imp! TEXT SECTION CSS */
+/*imp! FEATURES SLIDE CSS */
 
-.text-section{
-    position: relative;
-    background-color: var(--dark-green);
-    padding: 100px;
+.features-slide {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--aqua-green) 100%);
 }
 
-.text-section h2{
-    font-size: 3rem;
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin-top: 40px;
+    width: 100%;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.feature-card h3 {
     color: var(--pure-white);
-    margin-bottom: 10px;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
 }
 
-.text-section p{
+.feature-card p {
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1rem;
-    color: var(--pure-white);
+    line-height: 1.6;
     font-weight: 300;
+}
+
+.features-slide h2 {
+    color: var(--pure-white);
+    font-size: 3.5rem;
+}
+
+/*imp! GALLERY SLIDE CSS */
+
+.gallery-slide {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.gallery-slide h2 {
+    color: var(--accent-blue);
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 800px;
+    width: 100%;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--aqua-green) 0%, var(--accent-blue) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--pure-white);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/*imp! ABOUT SLIDE CSS */
+
+.about-slide {
+    background: linear-gradient(135deg, var(--dark-green) 0%, #1a4d47 100%);
+}
+
+.about-slide h2 {
+    color: var(--pure-white);
+    font-size: 3.5rem;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-content p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+/*imp! CTA SLIDE CSS */
+
+.cta-slide {
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #c0392b 100%);
+}
+
+.cta-slide h2 {
+    color: var(--pure-white);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.cta-slide p:first-of-type {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.cta-button {
+    background: var(--pure-white);
+    color: var(--accent-orange);
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px var(--shadow);
+    margin-bottom: 30px;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--shadow);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.scroll-hint {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/*imp! SLIDE INDICATORS */
+
+.slide-indicators {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 999;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.indicator:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.indicator.active {
+    background: var(--aqua-green);
+    width: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--aqua-green);
+}
+
+/*imp! RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    header {
+        padding: 20px 30px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        margin-right: 50px;
+    }
+
+    .navigation {
+        gap: 5px;
+    }
+
+    .navigation a {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .slide-content {
+        padding: 80px 30px;
+    }
+
+    .features-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .features-slide h2,
+    .gallery-slide h2,
+    .about-slide h2,
+    .cta-slide h2 {
+        font-size: 2.5rem;
+    }
+
+    .text {
+        font-size: 2.5em;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+        height: 4px;
+    }
 }

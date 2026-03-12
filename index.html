@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parallax Website</title>
+    <title>Parallax Scrolling Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,29 +12,107 @@
     <header>
         <h2 class="logo">Logo</h2>
         <nav class="navigation">
-            <a href="#" class="active">Home</a>
-            <a href="#">About</a>
-            <a href="#">Service</a>
-            <a href="#">Contact</a>
+            <a href="#" class="nav-link" data-slide="0">Slide 1</a>
+            <a href="#" class="nav-link" data-slide="1">Slide 2</a>
+            <a href="#" class="nav-link" data-slide="2">Slide 3</a>
+            <a href="#" class="nav-link" data-slide="3">Slide 4</a>
+            <a href="#" class="nav-link" data-slide="4">Slide 5</a>
         </nav>
     </header>
-     <!--imp! PARALLAX SECTION -->
-    <section class="parallax">
-        <img src="Images/hill1.png" id="hill1">
-        <img src="Images/hill2.png" id="hill2">
-        <img src="Images/hill3.png" id="hill3">
-        <img src="Images/hill4.png" id="hill4">
-        <img src="Images/hill5.png" id="hill5">
-        <img src="Images/tree.png" id="tree">
-        <h2 class="text" id="text">Parallax Section</h2>
-        <img src="Images/leaf.png" id="leaf">
-        <img src="Images/plant.png" id="plant">
-    </section>
-     <!--imp! TEXT SECTION -->
-    <section class="text-section">
-        <h2>Parallax Scrolling Website</h2>
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Et odit, aliquam, eius amet molestias vero,inventore dolorem cum maxime eligendi nesciunt reiciendis optio quis iure quod totam corrupti illo esse libero itaque natus hic! Eum vel tempore eos rerum, similique error voluptatibus perferendis officia sapiente quasi placeat. Atque ratione, inventore ea veniam accusantium dolor repellendus! Laborum tempore placeat asperiores aperiam numquam commodi quidem dolore ea officiis doloribus dolores, pariatur consectetur consequuntur, optio molestias nemo explicabo, laudantium quis et! Consequuntur ut molestiae quam, nesciunt totam est. Enim consectetur velit sint. Alias sunt in est accusantium odio dolor explicabo voluptate, illo cum a nam error ab asperiores, sit rerum enim neque maiores quisquam praesentium. Placeat vel sit distinctio expedita facere praesentium doloribus veniam nostrum tempore iusto. Impedit repudiandae tenetur quisquam quibusdam quae? <br><br>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam nostrum at labore exercitationem facere, blanditiis facilis quis, pariatur ipsum officia cumque explicabo repellat animi alias voluptatibus necessitatibus reprehenderit amet. Porro quae, voluptas placeat dicta provident eum necessitatibus ducimus quasi voluptatem. Optio, ex laudantium voluptatum deleniti distinctio temporibus. Exercitationem praesentium consequuntur saepe porro aperiam? Cum corrupti, reprehenderit saepe veritatis quibusdam molestiae odit magnam dolor dignissimos quod dolore aut quasi eum nesciunt fugit sequi maiores numquam molestias voluptatum voluptates deleniti quisquam quia sed culpa! Ipsa quae fugit rem veritatis, laborum eveniet? Necessitatibus omnis vitae vero dolor delectus similique, animi expedita atque fugiat. Assumenda veritatis ex recusandae facilis magnam maxime sunt tempora quia blanditiis. Eum, illo. Magni, enim quis explicabo praesentium excepturi voluptates magnam odit tempora molestias, vel reiciendis nemo ipsam, velit ad.<br><br>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magnam nostrum at labore exercitationem facere,blanditiis facilis quis, pariatur ipsum officia cumque explicabo repellat animi alias voluptatibus necessitatibus reprehenderit amet. Porro quae, voluptas placeat dicta provident eum necessitatibus ducimus quasi voluptatem. Optio, ex laudantium voluptatum deleniti distinctio temporibus. Exercitationem praesentium consequuntur saepe porro aperiam? Cum corrupti, reprehenderit saepe veritatis quibusdam molestiae odit magnam dolor dignissimos quod dolore aut quasi eum nesciunt fugit sequi maiores numquam molestias voluptatum voluptates deleniti quisquam quia sed culpa! Ipsa quae fugit rem veritatis, laborum eveniet? Necessitatibus omnis vitae vero dolor delectus similique, animi expedita atque fugiat. Assumenda veritatis ex recusandae facilis magnam maxime sunt tempora quia blanditiis. Eum, illo. Magni, enim quis explicabo praesentium excepturi voluptates magnam odit tempora molestias, vel reiciendis nemo ipsam, velit ad.</p>
-    </section>
+
+    <!--imp! HORIZONTAL SCROLL CONTAINER -->
+    <div class="scroll-container">
+        <!-- SLIDE 1: PARALLAX SECTION -->
+        <section class="slide parallax">
+            <img src="Images/hill1.png" id="hill1">
+            <img src="Images/hill2.png" id="hill2">
+            <img src="Images/hill3.png" id="hill3">
+            <img src="Images/hill4.png" id="hill4">
+            <img src="Images/hill5.png" id="hill5">
+            <img src="Images/tree.png" id="tree">
+            <h2 class="text" id="text">Parallax</h2>
+            <img src="Images/leaf.png" id="leaf">
+            <img src="Images/plant.png" id="plant">
+        </section>
+
+        <!-- SLIDE 2: FEATURES SECTION -->
+        <section class="slide features-slide">
+            <div class="slide-content">
+                <h2>Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Smooth Scrolling</h3>
+                        <p>Experience seamless horizontal scrolling with snap-to-slide functionality.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Touch Gestures</h3>
+                        <p>Swipe left and right on touch devices for easy navigation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Keyboard Support</h3>
+                        <p>Use arrow keys to navigate between slides effortlessly.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Responsive Design</h3>
+                        <p>Fully optimized for desktop, tablet, and mobile devices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: GALLERY SECTION -->
+        <section class="slide gallery-slide">
+            <div class="slide-content">
+                <h2>Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Image 3</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">Image 4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: ABOUT SECTION -->
+        <section class="slide about-slide">
+            <div class="slide-content">
+                <h2>About</h2>
+                <div class="about-content">
+                    <p>Welcome to our horizontal scrolling experience. This website demonstrates modern web design techniques including parallax effects, smooth animations, and responsive layouts.</p>
+                    <p>Navigate through the slides using your mouse wheel, touchpad scroll, swipe gestures on mobile, or arrow keys. Each slide offers a unique visual experience designed to engage and inspire.</p>
+                    <p>The horizontal scrolling format creates a cinematic experience, allowing you to explore content in a non-linear fashion. This innovative approach to web design is perfect for portfolios, product showcases, and creative presentations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: CALL TO ACTION SECTION -->
+        <section class="slide cta-slide">
+            <div class="slide-content">
+                <h2>Let's Get Started</h2>
+                <p>Ready to explore more?</p>
+                <button class="cta-button">Contact Us</button>
+                <p class="scroll-hint">← Scroll horizontally to navigate →</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- SLIDE INDICATORS -->
+    <div class="slide-indicators">
+        <div class="indicator active" data-slide="0"></div>
+        <div class="indicator" data-slide="1"></div>
+        <div class="indicator" data-slide="2"></div>
+        <div class="indicator" data-slide="3"></div>
+        <div class="indicator" data-slide="4"></div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
